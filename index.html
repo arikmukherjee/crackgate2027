@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrackGate2027 — Your Gateway to GATE Success</title>
+<meta name="description" content="India's most premium GATE 2027 preparation platform. Latest updates, study materials, PYQs, strategy blogs and branch-wise resources for serious engineering aspirants.">
+<meta name="keywords" content="GATE 2027, GATE preparation, GATE study material, GATE PYQ, engineering exam, CSE GATE, ECE GATE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #050810;
+    --bg-secondary: #080d1a;
+    --bg-card: rgba(12, 20, 40, 0.7);
+    --blue: #0ea5e9;
+    --blue-bright: #38bdf8;
+    --blue-glow: rgba(14, 165, 233, 0.3);
+    --orange: #f97316;
+    --orange-bright: #fb923c;
+    --orange-glow: rgba(249, 115, 22, 0.3);
+    --white: #f0f4ff;
+    --white-dim: rgba(240, 244, 255, 0.65);
+    --white-faint: rgba(240, 244, 255, 0.12);
+    --border: rgba(14, 165, 233, 0.18);
+    --border-hover: rgba(14, 165, 233, 0.5);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── CUSTOM SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg-primary);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #loader.hide { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, var(--blue-bright), var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+  }
+  .loader-bar-wrap { width: 220px; height: 2px; background: var(--white-faint); border-radius: 2px; overflow: hidden; }
+  .loader-bar {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+    border-radius: 2px;
+    animation: loadBar 1.6s ease forwards;
+  }
+  @keyframes loadBar { to { width: 100%; } }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    padding: 1rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(5, 8, 16, 0.6);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled { padding: 0.7rem 5%; background: rgba(5, 8, 16, 0.92); }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 800;
+    letter-spacing: 0.03em;
+    background: linear-gradient(135deg, var(--blue-bright), var(--white));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); -webkit-text-fill-color: var(--orange); }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--white-dim); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-bright); }
+
+  .nav-cta {
+    padding: 0.5rem 1.3rem;
+    background: linear-gradient(135deg, var(--blue), #0284c7);
+    color: var(--white) !important;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    box-shadow: 0 0 18px var(--blue-glow);
+    transition: box-shadow 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { box-shadow: 0 0 30px var(--blue-glow); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; padding: 8rem 5% 4rem;
+  }
+
+  #hero-canvas {
+    position: absolute; inset: 0; z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.07;
+    background-image:
+      linear-gradient(var(--blue) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blue) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-radial {
+    position: absolute; inset: 0; z-index: 2;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(14,165,233,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 20%, rgba(249,115,22,0.06) 0%, transparent 60%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    text-align: center; max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    color: var(--blue-bright); text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue-bright);
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .hero-title .line1 { display: block; color: var(--white); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--blue-bright) 20%, var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--white-dim); max-width: 580px; margin: 0 auto 2.8rem;
+    line-height: 1.7; font-weight: 400;
+    animation: fadeUp 0.7s ease 0.6s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.8s both;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--blue), #0369a1);
+    color: var(--white); font-family: var(--font-body);
+    font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em;
+    border: none; border-radius: 8px; cursor: pointer; text-decoration: none;
+    box-shadow: 0 0 30px var(--blue-glow), 0 4px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px var(--blue-glow), 0 8px 30px rgba(0,0,0,0.5); }
+
+  .btn-secondary {
+    padding: 0.9rem 2.2rem;
+    background: var(--white-faint);
+    color: var(--white); font-family: var(--font-body);
+    font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em;
+    border: 1px solid var(--border-hover); border-radius: 8px; cursor: pointer; text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { background: rgba(14,165,233,0.15); transform: translateY(-3px); border-color: var(--blue-bright); }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+  .scroll-dot {
+    width: 2px; height: 40px;
+    background: linear-gradient(to bottom, var(--blue-bright), transparent);
+    border-radius: 2px; animation: scrollDot 2s ease infinite;
+  }
+  @keyframes scrollDot { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:0.3;transform:scaleY(0.5)} }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 5%; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--blue-bright);
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content: '//'; opacity: 0.5; }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.1; margin-bottom: 1.2rem;
+  }
+  .section-title .accent { color: var(--blue-bright); }
+  .section-title .accent-o { color: var(--orange); }
+
+  .section-sub {
+    font-size: 1.05rem; color: var(--white-dim); max-width: 560px; line-height: 1.7;
+  }
+
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto; }
+
+  /* ── STATS ── */
+  #stats {
+    padding: 3rem 5%;
+    background: linear-gradient(135deg, rgba(14,165,233,0.05), rgba(249,115,22,0.03));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem; max-width: 1100px; margin: 0 auto;
+  }
+  .stat-card {
+    text-align: center; padding: 2rem 1.5rem;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; backdrop-filter: blur(10px);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover { border-color: var(--blue-bright); transform: translateY(-4px); }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.8rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue-bright), var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--white-dim); margin-top: 0.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* ── FEATURES ── */
+  #features { max-width: 1200px; margin: 0 auto; }
+  .features-header { margin-bottom: 4rem; }
+
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    position: relative; padding: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px; backdrop-filter: blur(16px);
+    overflow: hidden; cursor: default;
+    transition: all 0.4s ease;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(14,165,233,0.06), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .feature-card:hover { border-color: var(--blue-bright); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(14,165,233,0.12); }
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-card .glow-line {
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue-bright), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .feature-card:hover .glow-line { opacity: 1; }
+
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: rgba(14,165,233,0.12);
+    border: 1px solid rgba(14,165,233,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .feature-card:hover .feature-icon { background: rgba(14,165,233,0.2); box-shadow: 0 0 20px var(--blue-glow); }
+
+  .feature-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .feature-desc { font-size: 0.9rem; color: var(--white-dim); line-height: 1.65; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: linear-gradient(135deg, rgba(8,13,26,0.8), rgba(12,20,40,0.6));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .about-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual {
+    position: relative;
+  }
+  .about-box {
+    aspect-ratio: 4/3;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px; backdrop-filter: blur(16px);
+    padding: 2.5rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .about-box::after {
+    content: '';
+    position: absolute; bottom: -50px; right: -50px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.15), transparent);
+  }
+  .about-tagline {
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em;
+    color: var(--blue-bright); text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .about-headline {
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; line-height: 1.2;
+  }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .about-pill {
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.3);
+    font-size: 0.78rem; font-weight: 500; color: var(--blue-bright);
+  }
+  .about-pill.orange { background: rgba(249,115,22,0.1); border-color: rgba(249,115,22,0.3); color: var(--orange-bright); }
+  .about-text { font-size: 0.97rem; color: var(--white-dim); line-height: 1.8; margin-bottom: 1.5rem; }
+  .about-points { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .about-points li { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.92rem; color: var(--white-dim); line-height: 1.5; }
+  .about-points li::before { content: '→'; color: var(--blue-bright); flex-shrink: 0; font-weight: 700; }
+
+  /* ── BRANCHES ── */
+  #branches { max-width: 1200px; margin: 0 auto; }
+  .branches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 3.5rem; }
+  .branch-card {
+    padding: 1.8rem 1.5rem;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; backdrop-filter: blur(16px);
+    cursor: pointer; transition: all 0.35s;
+    position: relative; overflow: hidden;
+  }
+  .branch-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+    transform: scaleX(0); transition: transform 0.35s;
+  }
+  .branch-card:hover { border-color: var(--blue-bright); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(14,165,233,0.1); }
+  .branch-card:hover::before { transform: scaleX(1); }
+  .branch-emoji { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .branch-code { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 700; color: var(--blue-bright); margin-bottom: 0.3rem; }
+  .branch-name { font-size: 0.85rem; color: var(--white-dim); line-height: 1.4; }
+  .branch-tag {
+    display: inline-block; margin-top: 0.8rem;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.25);
+    font-size: 0.68rem; font-family: var(--font-mono); color: var(--orange-bright); letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── BLOG ── */
+  #blog { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .blog-inner { max-width: 1200px; margin: 0 auto; }
+  .blog-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+  .blog-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; backdrop-filter: blur(16px);
+    transition: all 0.35s; cursor: pointer;
+  }
+  .blog-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: 0 15px 40px rgba(14,165,233,0.08); }
+  .blog-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative; overflow: hidden;
+  }
+  .blog-img.featured { height: 220px; }
+  .blog-img-bg { position: absolute; inset: 0; }
+  .blog-img-icon { position: relative; z-index: 1; }
+  .blog-body { padding: 1.5rem; }
+  .blog-cat {
+    display: inline-block; padding: 0.2rem 0.7rem;
+    background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.25);
+    border-radius: 4px; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    color: var(--blue-bright); text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .blog-cat.orange { background: rgba(249,115,22,0.12); border-color: rgba(249,115,22,0.25); color: var(--orange-bright); }
+  .blog-ttl { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.6rem; }
+  .blog-ttl.lg { font-size: 1.3rem; }
+  .blog-meta { font-size: 0.78rem; color: var(--white-dim); display: flex; align-items: center; gap: 1rem; margin-top: 0.8rem; }
+  .blog-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  /* ── RESOURCES ── */
+  #resources { max-width: 1200px; margin: 0 auto; }
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 3.5rem; }
+  .resource-card {
+    padding: 1.8rem; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; backdrop-filter: blur(16px);
+    transition: all 0.35s; cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .resource-card:hover { border-color: var(--orange-bright); transform: translateY(-4px); box-shadow: 0 15px 40px var(--orange-glow); }
+  .resource-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .resource-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .resource-desc { font-size: 0.85rem; color: var(--white-dim); line-height: 1.6; flex: 1; }
+  .resource-btn {
+    margin-top: 1.2rem; padding: 0.55rem 1rem;
+    background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.3);
+    border-radius: 8px; color: var(--orange-bright); font-size: 0.82rem; font-weight: 600;
+    display: flex; align-items: center; gap: 0.4rem; cursor: pointer;
+    transition: all 0.25s; width: fit-content;
+  }
+  .resource-btn:hover { background: rgba(249,115,22,0.2); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: linear-gradient(135deg, rgba(8,13,26,0.9), rgba(5,8,16,0.9)); border-top: 1px solid var(--border); }
+  .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .testimonial-card {
+    padding: 2rem; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; backdrop-filter: blur(16px); transition: all 0.3s;
+  }
+  .testimonial-card:hover { border-color: var(--border-hover); }
+  .t-stars { color: var(--orange); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .t-quote { font-size: 0.95rem; color: var(--white-dim); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+  .t-quote::before { content: '"'; color: var(--blue-bright); font-size: 1.5rem; line-height: 0; vertical-align: -0.4em; margin-right: 0.2rem; }
+  .t-author { display: flex; align-items: center; gap: 0.8rem; }
+  .t-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .t-name { font-weight: 600; font-size: 0.9rem; }
+  .t-branch { font-size: 0.78rem; color: var(--blue-bright); font-family: var(--font-mono); }
+
+  .quote-wall {
+    margin-top: 3rem; padding: 2rem 2.5rem;
+    background: rgba(14,165,233,0.05); border: 1px solid rgba(14,165,233,0.2);
+    border-radius: 16px; text-align: center;
+  }
+  .quote-text {
+    font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 700; line-height: 1.4; color: var(--white);
+    max-width: 700px; margin: 0 auto;
+  }
+  .quote-text em { color: var(--blue-bright); font-style: normal; }
+  .quote-attr { font-family: var(--font-mono); font-size: 0.75rem; color: var(--white-dim); margin-top: 1rem; letter-spacing: 0.08em; }
+
+  /* ── COMMUNITY CTA ── */
+  #community {
+    padding: 6rem 5%;
+    background: linear-gradient(135deg, rgba(14,165,233,0.07), rgba(249,115,22,0.05));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .community-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .community-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+  }
+  .community-sub { font-size: 1.05rem; color: var(--white-dim); margin-bottom: 2.5rem; line-height: 1.7; }
+  .community-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-telegram {
+    padding: 0.9rem 2rem; border-radius: 8px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.95rem; font-weight: 600;
+    background: #229ED9; color: white;
+    box-shadow: 0 0 25px rgba(34,158,217,0.3);
+    transition: all 0.3s;
+  }
+  .btn-telegram:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(34,158,217,0.4); }
+  .btn-instagram {
+    padding: 0.9rem 2rem; border-radius: 8px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.95rem; font-weight: 600;
+    background: linear-gradient(135deg, #E1306C, #833AB4, #FCAF45);
+    color: white; box-shadow: 0 0 25px rgba(225,48,108,0.25);
+    transition: all 0.3s;
+  }
+  .btn-instagram:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(225,48,108,0.35); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 4rem 5% 2rem; }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand-name {
+    font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue-bright), var(--white));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline { font-size: 0.82rem; color: var(--blue-bright); font-family: var(--font-mono); margin-bottom: 1rem; letter-spacing: 0.05em; }
+  .footer-desc { font-size: 0.88rem; color: var(--white-dim); line-height: 1.7; max-width: 280px; }
+  .footer-social { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+  .social-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--white-faint); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .social-icon:hover { background: rgba(14,165,233,0.2); border-color: var(--blue-bright); transform: translateY(-2px); }
+  .footer-col-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; margin-bottom: 1.2rem; color: var(--white); letter-spacing: 0.04em; text-transform: uppercase; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { font-size: 0.87rem; color: var(--white-dim); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+  .footer-links a:hover { color: var(--blue-bright); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.8rem; color: var(--white-dim); font-family: var(--font-mono); }
+  .footer-legal { display: flex; gap: 1.5rem; }
+  .footer-legal a { font-size: 0.8rem; color: var(--white-dim); text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--blue-bright); }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(5,8,16,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 0.8rem 5%; border-bottom: 1px solid var(--border); }
+    .hamburger { display: flex; }
+    .about-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 4%; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+
+  /* ── GLOW EFFECTS ── */
+  .glow-blue { text-shadow: 0 0 30px rgba(14,165,233,0.5); }
+  .glow-orange { text-shadow: 0 0 30px rgba(249,115,22,0.5); }
+
+  /* floating orbs */
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0;
+    animation: orbFloat 8s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 400px; height: 400px; background: rgba(14,165,233,0.05); top: 10%; left: -10%; animation-delay: 0s; }
+  .orb-2 { width: 350px; height: 350px; background: rgba(249,115,22,0.04); bottom: 20%; right: -10%; animation-delay: 3s; }
+  @keyframes orbFloat { from{transform:translate(0,0)} to{transform:translate(30px,20px)} }
+
+  /* counter animation */
+  .counter { display: inline; }
+</style>
+</head>
+<body>
+
+<!-- FLOATING ORBS -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">CRACKGATE<span style="color:var(--orange)">2027</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <p style="margin-top:1rem;font-size:0.75rem;color:var(--white-dim);font-family:var(--font-mono);letter-spacing:0.1em;">INITIALIZING GATEWAY...</p>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">CRACKGATE<span>2027</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#branches">Branches</a></li>
+    <li><a href="#blog">Updates</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#community" class="nav-cta">Join Free →</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-radial"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔴 GATE 2027 Preparation Has Begun</div>
+    <h1 class="hero-title">
+      <span class="line1">Crack GATE 2027</span>
+      <span class="line2">Before Everyone Else</span>
+    </h1>
+    <p class="hero-sub">India's futuristic preparation hub for serious engineering aspirants. Structured roadmaps, daily updates, and elite strategy — all in one place.</p>
+    <div class="hero-btns">
+      <a href="#features" class="btn-primary">⚡ Start Preparation</a>
+      <a href="#blog" class="btn-secondary">📡 Get Latest Updates</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-num"><span class="counter" data-target="10000">0</span>+</div>
+      <div class="stat-label">Aspirants Enrolled</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-1">
+      <div class="stat-num"><span class="counter" data-target="500">0</span>+</div>
+      <div class="stat-label">Study Resources</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-2">
+      <div class="stat-num"><span class="counter" data-target="100">0</span>+</div>
+      <div class="stat-label">Strategy Articles</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-3">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Live Updates</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-4">
+      <div class="stat-num"><span class="counter" data-target="30">0</span>+</div>
+      <div class="stat-label">GATE Toppers' Inputs</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FEATURES ══════════════ -->
+<section id="features">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="features-header reveal">
+      <div class="section-label">Platform Features</div>
+      <h2 class="section-title">Everything You Need to <span class="accent">Dominate GATE</span></h2>
+      <p class="section-sub">Precision tools, curated content, and data-driven insights — built exclusively for GATE 2027 aspirants.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="glow-line"></div>
+        <div class="feature-icon">📡</div>
+        <div class="feature-title">Daily GATE News</div>
+        <div class="feature-desc">Real-time official notifications, exam pattern changes, cutoff analysis, and IIT/NIT announcements — never miss a critical update.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="glow-line"></div>
+        <div class="feature-icon">📚</div>
+        <div class="feature-title">Study Materials</div>
+        <div class="feature-desc">Handcrafted notes, topic-wise summaries, formula sheets and conceptual deep-dives across all engineering disciplines.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="glow-line"></div>
+        <div class="feature-icon">🗂️</div>
+        <div class="feature-title">PYQ Solutions</div>
+        <div class="feature-desc">30 years of previous year questions solved with detailed explanations, shortcuts, and trend analysis to decode the exam pattern.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="glow-line"></div>
+        <div class="feature-icon">🌿</div>
+        <div class="feature-title">Branch-wise Preparation</div>
+        <div class="feature-desc">Dedicated curated pathways for CSE, ECE, ME, EEE, CE, IN, XE and DA — tailored strategies for each branch.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="glow-line"></div>
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">Rankers' Strategy</div>
+        <div class="feature-desc">Exclusive insights from GATE All India Rankers — their preparation plans, time tables, and high-yield topic lists.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="glow-line"></div>
+        <div class="feature-icon">📝</div>
+        <div class="feature-title">Mock Test Guidance</div>
+        <div class="feature-desc">How to attempt mock tests strategically, manage exam time, analyze mistakes, and improve score methodically.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-visual reveal">
+      <div class="about-box">
+        <div>
+          <div class="about-tagline">// ABOUT THE PLATFORM</div>
+          <div class="about-headline">Premium EdTech Initiative for GATE 2027</div>
+        </div>
+        <div style="font-size:3rem;text-align:center;padding:1rem 0">🎯</div>
+        <div class="about-pills">
+          <span class="about-pill">Structured Roadmap</span>
+          <span class="about-pill orange">Daily Updates</span>
+          <span class="about-pill">Expert Curated</span>
+          <span class="about-pill orange">Free Access</span>
+          <span class="about-pill">Community Driven</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Built for <span class="accent">Serious</span> Aspirants</h2>
+      <p class="about-text">CrackGate2027 is a premium educational initiative built from the ground up to empower engineering graduates targeting GATE 2027. We are not a blog. We are not a coaching center. We are your structured, intelligent co-pilot through the most important exam of your engineering career.</p>
+      <ul class="about-points">
+        <li>Curated resources vetted by GATE toppers and subject matter experts</li>
+        <li>Branch-specific preparation paths so you study smarter, not harder</li>
+        <li>Real-time notifications on IITx exam schedule, syllabus, and pattern changes</li>
+        <li>A fast-growing community of 10,000+ aspirants holding each other accountable</li>
+        <li>Completely free — quality education should never have a paywall</li>
+      </ul>
+      <div style="margin-top:2rem">
+        <a href="#community" class="btn-primary">Join the Mission →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BRANCHES ══════════════ -->
+<section id="branches">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="text-center reveal">
+      <div class="section-label">Branch-wise Resources</div>
+      <h2 class="section-title">Your <span class="accent">Discipline</span>, Your <span class="accent-o">Path</span></h2>
+      <p class="section-sub">Precision-curated preparation content for every GATE 2027 engineering branch.</p>
+    </div>
+    <div class="branches-grid">
+      <div class="branch-card reveal reveal-delay-1">
+        <span class="branch-emoji">💻</span>
+        <div class="branch-code">CSE</div>
+        <div class="branch-name">Computer Science &amp; Engineering</div>
+        <span class="branch-tag">Highest Applicants</span>
+      </div>
+      <div class="branch-card reveal reveal-delay-2">
+        <span class="branch-emoji">📡</span>
+        <div class="branch-code">ECE</div>
+        <div class="branch-name">Electronics &amp; Communication Engg.</div>
+        <span class="branch-tag">High Demand</span>
+      </div>
+      <div class="branch-card reveal reveal-delay-3">
+        <span class="branch-emoji">⚡</span>
+        <div class="branch-code">EEE</div>
+        <div class="branch-name">Electrical &amp; Electronics Engg.</div>
+        <span class="branch-tag">PSU Preferred</span>
+      </div>
+      <div class="branch-card reveal reveal-delay-1">
+        <span class="branch-emoji">⚙️</span>
+        <div class="branch-code">ME</div>
+        <div class="branch-name">Mechanical Engineering</div>
+        <span class="branch-tag">Core Branch</span>
+      </div>
+      <div class="branch-card reveal reveal-delay-2">
+        <span class="branch-emoji">🏗️</span>
+        <div class="branch-code">CE</div>
+        <div class="branch-name">Civil Engineering</div>
+        <span class="branch-tag">Infrastructure</span>
+      </div>
+      <div class="branch-card reveal reveal-delay-3">
+        <span class="branch-emoji">🔧</span>
+        <div class="branch-code">IN</div>
+        <div class="branch-name">Instrumentation Engineering</div>
+        <span class="branch-tag">Niche High Score</span>
+      </div>
+      <div class="branch-card reveal reveal-delay-1">
+        <span class="branch-emoji">🔬</span>
+        <div class="branch-code">XE</div>
+        <div class="branch-name">Engineering Sciences</div>
+        <span class="branch-tag">Multi-Discipline</span>
+      </div>
+      <div class="branch-card reveal reveal-delay-2">
+        <span class="branch-emoji">📊</span>
+        <div class="branch-code">DA</div>
+        <div class="branch-name">Data Science &amp; Artificial Intelligence</div>
+        <span class="branch-tag">Newest &amp; Hot</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BLOG / UPDATES ══════════════ -->
+<section id="blog">
+  <div class="blog-inner">
+    <div class="reveal">
+      <div class="section-label">Latest Insights</div>
+      <h2 class="section-title">Updates &amp; <span class="accent">Strategy Blog</span></h2>
+      <p class="section-sub">Fresh intelligence on exam patterns, preparation hacks, and topper strategies — published weekly.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal reveal-delay-1">
+        <div class="blog-img featured" style="background:linear-gradient(135deg,rgba(14,165,233,0.15),rgba(8,13,26,0.8))">
+          <div class="blog-img-bg" style="background:linear-gradient(135deg,rgba(14,165,233,0.1),transparent)"></div>
+          <div class="blog-img-icon" style="font-size:4rem">🎯</div>
+        </div>
+        <div class="blog-body">
+          <span class="blog-cat">Strategy</span>
+          <div class="blog-ttl lg">GATE 2027 Exam Pattern Changes: What Every Aspirant Must Know Right Now</div>
+          <p style="font-size:0.87rem;color:var(--white-dim);margin-top:0.5rem;line-height:1.6">IIT Roorkee announces key changes to the GATE 2027 syllabus structure. Here's a complete breakdown of what changed and how to adapt your strategy.</p>
+          <div class="blog-meta">
+            <span>📅 May 2025</span>
+            <span>⏱ 8 min read</span>
+            <span style="color:var(--blue-bright)">→ Read More</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <div class="blog-card reveal reveal-delay-2">
+          <div class="blog-img" style="background:linear-gradient(135deg,rgba(249,115,22,0.12),rgba(8,13,26,0.8))">
+            <div class="blog-img-icon">📈</div>
+          </div>
+          <div class="blog-body">
+            <span class="blog-cat orange">Updates</span>
+            <div class="blog-ttl">GATE 2027 Official Notification: Key Dates Released</div>
+            <div class="blog-meta"><span>📅 Apr 2025</span><span>⏱ 4 min</span></div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-3">
+          <div class="blog-img" style="background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(8,13,26,0.8))">
+            <div class="blog-img-icon">🧠</div>
+          </div>
+          <div class="blog-body">
+            <span class="blog-cat">Topper Talk</span>
+            <div class="blog-ttl">How AIR 12 CSE Cracked GATE in 6 Months</div>
+            <div class="blog-meta"><span>📅 Apr 2025</span><span>⏱ 6 min</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <div class="blog-card reveal reveal-delay-2">
+          <div class="blog-img" style="background:linear-gradient(135deg,rgba(14,165,233,0.1),rgba(8,13,26,0.8))">
+            <div class="blog-img-icon">🗓️</div>
+          </div>
+          <div class="blog-body">
+            <span class="blog-cat">Roadmap</span>
+            <div class="blog-ttl">12-Month GATE 2027 Study Plan: Month-by-Month Breakdown</div>
+            <div class="blog-meta"><span>📅 Mar 2025</span><span>⏱ 10 min</span></div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-3">
+          <div class="blog-img" style="background:linear-gradient(135deg,rgba(249,115,22,0.1),rgba(8,13,26,0.8))">
+            <div class="blog-img-icon">🔥</div>
+          </div>
+          <div class="blog-body">
+            <span class="blog-cat orange">Motivation</span>
+            <div class="blog-ttl">From 500 Rank to AIR 3: A GATE Comeback Story</div>
+            <div class="blog-meta"><span>📅 Mar 2025</span><span>⏱ 5 min</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" class="reveal">
+      <a href="#blog" class="btn-secondary">View All Articles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ RESOURCES ══════════════ -->
+<section id="resources">
+  <div class="text-center reveal">
+    <div class="section-label">Free Downloads</div>
+    <h2 class="section-title">Premium <span class="accent-o">Resources</span> — Zero Cost</h2>
+    <p class="section-sub">Quality preparation material that would cost thousands elsewhere. Yours, completely free.</p>
+  </div>
+  <div class="resources-grid">
+    <div class="resource-card reveal reveal-delay-1">
+      <div class="resource-icon">📄</div>
+      <div class="resource-title">GATE 2027 Syllabus PDF</div>
+      <div class="resource-desc">Complete official syllabus for all branches in one clean, printable PDF. Annotated with high-weightage topics.</div>
+      <div class="resource-btn">⬇ Download Free</div>
+    </div>
+    <div class="resource-card reveal reveal-delay-2">
+      <div class="resource-icon">📜</div>
+      <div class="resource-title">Previous Year Papers</div>
+      <div class="resource-desc">30 years of GATE PYQs with detailed solutions, shortcuts, and concept tags — branch-wise organized.</div>
+      <div class="resource-btn">⬇ Download Free</div>
+    </div>
+    <div class="resource-card reveal reveal-delay-3">
+      <div class="resource-icon">🔢</div>
+      <div class="resource-title">Formula Sheets</div>
+      <div class="resource-desc">Compact, high-yield formula collections for quick revision before exam. Printable A4 size sheets.</div>
+      <div class="resource-btn">⬇ Download Free</div>
+    </div>
+    <div class="resource-card reveal reveal-delay-1">
+      <div class="resource-icon">🗺️</div>
+      <div class="resource-title">Preparation Roadmap</div>
+      <div class="resource-desc">Visual month-by-month roadmap from Day 1 to GATE day. Includes milestone checkpoints and revision cycles.</div>
+      <div class="resource-btn">⬇ Download Free</div>
+    </div>
+    <div class="resource-card reveal reveal-delay-2">
+      <div class="resource-icon">📖</div>
+      <div class="resource-title">Recommended Books List</div>
+      <div class="resource-desc">Expert-curated reading list for all subjects — standard references plus alternative books for difficult topics.</div>
+      <div class="resource-btn">⬇ Download Free</div>
+    </div>
+    <div class="resource-card reveal reveal-delay-3">
+      <div class="resource-icon">🧩</div>
+      <div class="resource-title">Subject-wise Notes</div>
+      <div class="resource-desc">Handcrafted concise notes for Engineering Mathematics, Aptitude, and core subjects for all major branches.</div>
+      <div class="resource-btn">⬇ Download Free</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="text-center reveal">
+      <div class="section-label">Student Reviews</div>
+      <h2 class="section-title">What Aspirants <span class="accent">Say About Us</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">CrackGate2027 changed how I approached GATE. The structured roadmap and daily updates kept me on track throughout my 8-month preparation. Got AIR 47 in CSE!</div>
+        <div class="t-author">
+          <div class="t-avatar">RK</div>
+          <div>
+            <div class="t-name">Rahul Kumar</div>
+            <div class="t-branch">CSE | AIR 47 | GATE 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">The PYQ solutions with shortcut tricks were a game-changer for my ECE preparation. I could solve questions 3x faster in the actual exam than when I started.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,var(--orange),#dc2626)">PS</div>
+          <div>
+            <div class="t-name">Priya Sharma</div>
+            <div class="t-branch">ECE | AIR 112 | GATE 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">As a working professional attempting GATE, I needed smart preparation. CrackGate's formula sheets and topic prioritization saved me 3 months of prep time.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#7c3aed,var(--blue))">AM</div>
+          <div>
+            <div class="t-name">Arjun Menon</div>
+            <div class="t-branch">ME | AIR 89 | GATE 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">The community Telegram group is gold. Getting daily updates, doubt discussions, and topper advice from real GATE qualifiers — absolutely invaluable for a self-studier.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#059669,#0ea5e9)">SP</div>
+          <div>
+            <div class="t-name">Sneha Patel</div>
+            <div class="t-branch">EEE | AIR 203 | GATE 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">I found CrackGate2027 just 2 months before my exam. Even in those 2 months, the topic prioritization guide helped me cover 80% of weightage topics efficiently.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#e11d48,#f97316)">VR</div>
+          <div>
+            <div class="t-name">Vivek Rajan</div>
+            <div class="t-branch">CE | AIR 176 | GATE 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">The DA branch resources here are the only quality content I found for GATE DA online. Absolutely comprehensive for someone transitioning into data science through GATE.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#0284c7,#7c3aed)">NK</div>
+          <div>
+            <div class="t-name">Nidhi Kapoor</div>
+            <div class="t-branch">DA | AIR 34 | GATE 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-wall reveal" style="margin-top:3rem">
+      <div class="quote-text">"GATE is not just an exam. It's a <em>selection</em>. Between those who plan and those who panic. We make sure you're always in the first group."</div>
+      <div class="quote-attr">— CrackGate2027 Team</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ COMMUNITY CTA ══════════════ -->
+<section id="community">
+  <div class="community-inner reveal">
+    <div class="section-label">Join the Movement</div>
+    <h2 class="community-title">Join the <span style="background:linear-gradient(135deg,var(--blue-bright),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent">CrackGate2027</span> Community</h2>
+    <p class="community-sub">10,000+ aspirants are already preparing together. Get daily GATE updates, free resources, motivation, and peer accountability — all in one place.</p>
+    <div class="community-btns">
+      <a href="https://t.me/crackgate2027" target="_blank" class="btn-telegram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.47l-2.975-.927c-.647-.203-.66-.647.136-.959l11.57-4.461c.537-.194 1.006.131.833.957z"/></svg>
+        Join Telegram Channel
+      </a>
+      <a href="https://instagram.com/crackgate27" target="_blank" class="btn-instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Follow @crackgate27
+      </a>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--white-dim);font-family:var(--font-mono)">Free forever. No spam. Just pure GATE preparation fuel.</p>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">CRACKGATE<span style="-webkit-text-fill-color:var(--orange);color:var(--orange)">2027</span></div>
+      <div class="footer-tagline">Your Gateway to GATE Success</div>
+      <p class="footer-desc">India's most premium free GATE 2027 preparation platform. Empowering 10,000+ aspirants with structured guidance, daily updates, and community support.</p>
+      <div class="footer-social">
+        <a class="social-icon" href="https://instagram.com/crackgate27" target="_blank" title="Instagram">📸</a>
+        <a class="social-icon" href="https://t.me/crackgate2027" target="_blank" title="Telegram">✈️</a>
+        <a class="social-icon" href="https://github.com/crackgate2027" target="_blank" title="GitHub">💻</a>
+        <a class="social-icon" href="mailto:contact@crackgate2027.in" title="Email">📧</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a href="#features">→ Features</a></li>
+        <li><a href="#branches">→ Branch Resources</a></li>
+        <li><a href="#resources">→ Free Downloads</a></li>
+        <li><a href="#blog">→ Strategy Blog</a></li>
+        <li><a href="#community">→ Community</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#">→ Syllabus PDF 2027</a></li>
+        <li><a href="#">→ PYQ Solutions</a></li>
+        <li><a href="#">→ Formula Sheets</a></li>
+        <li><a href="#">→ Preparation Roadmap</a></li>
+        <li><a href="#">→ Recommended Books</a></li>
+        <li><a href="#">→ Mock Test Guide</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com/crackgate27" target="_blank">→ Instagram @crackgate27</a></li>
+        <li><a href="https://t.me/crackgate2027" target="_blank">→ Telegram Channel</a></li>
+        <li><a href="https://github.com/crackgate2027" target="_blank">→ GitHub</a></li>
+        <li><a href="mailto:contact@crackgate2027.in">→ contact@crackgate2027.in</a></li>
+      </ul>
+      <div style="margin-top:1.5rem;padding:1rem;background:rgba(14,165,233,0.07);border:1px solid var(--border);border-radius:10px">
+        <div style="font-size:0.75rem;color:var(--white-dim);font-family:var(--font-mono);line-height:1.6">
+          📍 A free educational initiative<br>
+          🇮🇳 Made with ❤️ for Indian engineers
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 CrackGate2027. All rights reserved. Built for aspirants, by aspirants.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1800);
+});
+
+// ── NAVBAR SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── HAMBURGER ──
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ── HERO CANVAS PARTICLES ──
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let animId;
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.r = Math.random() * 1.5 + 0.5;
+    this.alpha = Math.random() * 0.6 + 0.2;
+    this.color = Math.random() > 0.7 ? '#f97316' : '#0ea5e9';
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+function connectParticles() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = 'rgba(14,165,233,' + (0.08 * (1 - dist / 100)) + ')';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  connectParticles();
+  animId = requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target, duration = 1500) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+    else { el.textContent = Math.floor(start).toLocaleString(); }
+  }, 16);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counters = entry.target.querySelectorAll('.counter[data-target]');
+      counters.forEach(c => {
+        animateCounter(c, parseInt(c.dataset.target));
+        delete c.dataset.target;
+      });
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('#stats').forEach(el => counterObserver.observe(el));
+</script>
+</body>
+</html>
